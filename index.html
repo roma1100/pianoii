@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pianoi</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="container">
+        
+        <div class="main-menu" id="mainMenu">
+            <h1>Pianoi</h1>
+            <p class="subtitle">Выберите уровень сложности</p>
+            
+            <div class="level-cards">
+                <button class="level-card easy" data-level="1">
+                    <h3>Легко</h3>
+                    <p>Цель: 20 очков • Медленная скорость</p>
+                </button>
+                
+                <button class="level-card medium" data-level="2">
+                    <h3>Средне</h3>
+                    <p>Цель: 30 очков • Средняя скорость</p>
+                </button>
+                
+                <button class="level-card hard" data-level="3">
+                    <h3>Сложно</h3>
+                    <p>Цель: 40 очков • Быстрая скорость</p>
+                </button>
+            </div>
+
+            <div class="instructions">
+                <strong>Как играть:</strong><br>
+                Нажимайте на падающие плитки в зоне попадания<br>
+                Используйте клавиши A, S, D, F для управления<br>
+                Не пропустите больше 5 нот<br>
+                Промах по пустой дорожке отнимает жизнь
+            </div>
+        </div>
+
+        
+        <div class="game-screen" id="gameScreen">
+            <div class="game-header">
+                <div class="header-content">
+                    <div class="score">Счёт: <span id="score">0</span></div>
+                    <div class="lives"><img class="minec" src="./pngfind.com-minecraft-heart-png-697698.png"> <span id="lives">5</span></div>
+                </div>
+                <div class="current-level" id="currentLevel">Легко</div>
+                <button class="back-btn" id="backBtn">Главное меню</button>
+            </div>
+
+            <div class="game-board">
+                <div class="game-over-screen hidden" id="gameOverScreen">
+                    <h2 id="gameOverTitle">Игра окончена!</h2>
+                    <div class="final-score">Ваш счёт: <span id="finalScore">0</span></div>
+                    <button class="restart-btn" id="restartBtn">Играть снова</button>
+                    <button class="menu-btn" id="menuBtn">Главное меню</button>
+                </div>
+
+                <div class="lanes-container" id="lanesContainer">
+                    <div class="lane" data-lane="0"></div>
+                    <div class="lane" data-lane="1"></div>
+                    <div class="lane" data-lane="2"></div>
+                    <div class="lane" data-lane="3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+<button id="soundToggle" class="sound-toggle">
+    <img id="soundIcon" src="./png-transparent-musical-note-musical-notation-eighth-note-music-notes-miscellaneous-monochrome-lyrics-thumbnail-removebg-preview.png" alt="Sound Toggle" />
+</button>
+
+
+<audio id="backgroundMusic" loop>
+    <source src="sounds/background-music.mp3" type="audio/mpeg">
+    Ваш браузер не поддерживает аудио.
+</audio>
+
+
+    <script src="./script.js"></script>
+</body>
+</html>
